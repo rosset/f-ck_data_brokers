@@ -1662,7 +1662,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):  # a console that cannot print a broker's fancy apostrophe must not crash the tool
         try:
-            stream.reconfigure(errors='replace')
+            stream.reconfigure(errors='replace')  # type: ignore
         except (AttributeError, ValueError):
             pass
     if args.command in (None, 'mcp', 'update-list'):
